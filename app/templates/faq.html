@@ -1,0 +1,10 @@
+{% extends "_page.html" %}{% block title %}FAQ{% endblock %}
+{% block body %}<div class="accordion" id="faq">{% for q,a in [
+ ('Is the service free?','Yes. Registration and listing are free for restaurants and NGOs.'),
+ ('Who can claim a donation?','Only registered NGO accounts. Each donation can be claimed by exactly one NGO.'),
+ ('When do I see the pickup address?','Only after your NGO has claimed the donation. It is never shown to visitors or other NGOs.'),
+ ('Can I edit or cancel a donation?','Restaurants can edit or cancel while it is still Available. Once claimed it is locked.'),
+ ('What happens when food expires?','Available donations past their use-by time become Expired automatically and cannot be claimed.'),
+ ('Is unexpired food always safe?','No. A date alone does not guarantee safety. Donors must follow hygiene and storage rules, and NGOs should inspect food on collection.')] %}
+<div class="accordion-item"><h2 class="accordion-header"><button class="accordion-button {{ '' if loop.first else 'collapsed' }}" data-bs-toggle="collapse" data-bs-target="#q{{ loop.index }}">{{ q }}</button></h2>
+<div id="q{{ loop.index }}" class="accordion-collapse collapse {{ 'show' if loop.first }}" data-bs-parent="#faq"><div class="accordion-body text-muted">{{ a }}</div></div></div>{% endfor %}</div>{% endblock %}

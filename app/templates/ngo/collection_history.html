@@ -1,0 +1,5 @@
+{% extends "dash.html" %}{% block title %}Collection history{% endblock %}
+{% block main %}<h1 class="h3 mb-3">Collection history</h1><div class="card">
+{% if rows %}<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Food</th><th>Restaurant</th><th>Servings</th><th>Collected at</th><th>Notes</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.food_name }}</td><td>{{ r.rname }}</td><td>{{ r.servings }}</td><td>{{ r.collected_at }}</td><td>{{ r.notes or '—' }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ m.empty('No completed collections yet.', 'clock-history') }}{% endif %}</div>{% endblock %}

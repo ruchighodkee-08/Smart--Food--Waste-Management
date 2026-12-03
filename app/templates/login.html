@@ -1,0 +1,11 @@
+{% extends "auth_base.html" %}{% block title %}Login{% endblock %}
+{% set side_title = 'Welcome back' %}
+{% block form %}
+<h1 class="h3 mb-1">Login</h1><p class="text-muted mb-4">Access your dashboard.</p>
+<form method="post">{{ m.csrf() }}
+ {{ m.field('email','Email','email',attrs='autocomplete="email"') }}
+ {{ m.field('password','Password','password',attrs='autocomplete="current-password"') }}
+ <button class="btn btn-success w-100 btn-lg" type="submit">Login</button>
+</form>
+<p class="text-center text-muted small mt-3 mb-0">No account? <a href="{{ url_for('auth.register') }}">Register</a></p>
+{% endblock %}

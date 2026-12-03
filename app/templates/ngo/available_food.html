@@ -1,0 +1,11 @@
+{% extends "dash.html" %}{% block title %}Available food{% endblock %}
+{% block main %}
+<h1 class="h3 mb-3">Available food</h1>
+<form method="get" class="card card-body mb-3"><div class="row g-2">
+ <div class="col-md-4"><input class="form-control" name="q" value="{{ q }}" placeholder="Search food name…" aria-label="Search food name"></div>
+ <div class="col-md-3"><select class="form-select" name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option {{ 'selected' if c==cat }}>{{ c }}</option>{% endfor %}</select></div>
+ <div class="col-md-3"><select class="form-select" name="expiry" aria-label="Expiry"><option value="">Any expiry</option>{% for h in ('6','24','48') %}<option value="{{ h }}" {{ 'selected' if h==exp }}>Expires within {{ h }}h</option>{% endfor %}</select></div>
+ <div class="col-md-2 d-flex gap-1"><button class="btn btn-success flex-fill">Search</button><a class="btn btn-outline-secondary" href="{{ url_for('ngo.available_food') }}" title="Reset filters"><i class="bi bi-x-lg"></i></a></div></div></form>
+<div class="row g-3">{% for d in rows %}{{ m.donation_card(d, url_for('ngo.donation_details', donation_id=d.id)) }}
+{% else %}<div class="col-12">{{ m.empty('No matching food available right now.') }}</div>{% endfor %}</div>
+{% endblock %}

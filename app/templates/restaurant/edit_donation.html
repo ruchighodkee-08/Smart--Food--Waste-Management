@@ -1,0 +1,2 @@
+{% extends "dash.html" %}{% block title %}Edit donation{% endblock %}
+{% block main %}<h1 class="h3 mb-3">Edit donation #{{ d.id }}</h1><div class="card"><div class="card-body">{% set submit_label='Save changes' %}{% include "_donation_form.html" %}</div></div>{% endblock %}

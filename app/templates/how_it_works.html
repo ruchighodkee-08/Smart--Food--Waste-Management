@@ -1,0 +1,12 @@
+{% extends "_page.html" %}{% block title %}How it works{% endblock %}
+{% block body %}
+<div class="row g-4">{% for n,t,d in [
+ ('1','Register','Restaurants and NGOs create a free account with organisation details.'),
+ ('2','List surplus food','Restaurants add food name, servings, use-by time, pickup window and handling notes, and confirm safe preparation.'),
+ ('3','NGOs claim','NGOs browse, search and filter available food. The first NGO to claim gets it; nobody else can.'),
+ ('4','Pickup details unlock','After claiming, the NGO sees the exact pickup address and restaurant phone number.'),
+ ('5','Collect & confirm','The NGO collects the food and confirms it. The collection is saved in the history of both sides.'),
+ ('6','Expiry handling','Food past its use-by time is marked expired automatically and removed from the feed.')] %}
+<div class="col-md-6"><div class="card h-100"><div class="card-body d-flex gap-3"><div class="flow-ico fw-bold">{{ n }}</div><div><h5>{{ t }}</h5><p class="text-muted mb-0">{{ d }}</p></div></div></div></div>{% endfor %}</div>
+<div class="text-center mt-5"><a class="btn btn-success btn-lg" href="{{ url_for('auth.register') }}">Get started</a></div>
+{% endblock %}

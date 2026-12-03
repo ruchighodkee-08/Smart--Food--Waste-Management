@@ -1,0 +1,17 @@
+{% extends "dash.html" %}{% block title %}{{ d.food_name }}{% endblock %}
+{% block main %}
+<a href="{{ url_for('ngo.available_food') }}" class="small">&larr; Back to available food</a>
+<div class="card mt-2" style="max-width:760px"><div class="card-body">
+ <div class="d-flex justify-content-between"><h1 class="h3">{{ d.food_name }}</h1>{{ m.badge(d.status) }}</div>
+ <p class="text-muted">{{ d.category }} · {{ d.servings }} servings · {{ d.rname }}, {{ d.rcity }}</p>
+ {% if d.description %}<p>{{ d.description }}</p>{% endif %}
+ <dl class="row">
+  <dt class="col-sm-4">Prepared</dt><dd class="col-sm-8">{{ d.prepared_at|dt }}</dd>
+  <dt class="col-sm-4">Use by</dt><dd class="col-sm-8">{{ d.expires_at|dt }}</dd>
+  <dt class="col-sm-4">Pickup window</dt><dd class="col-sm-8">{{ d.pickup_from|dt }} → {{ d.pickup_until|dt }}</dd>
+  <dt class="col-sm-4">Handling info</dt><dd class="col-sm-8">{{ d.handling_info }}</dd>
+  <dt class="col-sm-4">Pickup address</dt><dd class="col-sm-8">{% if mine %}{{ d.pickup_location }} ({{ d.rphone }}){% else %}<span class="text-muted">Shared after you claim this donation</span>{% endif %}</dd>
+ </dl>
+ <div class="alert alert-warning small">Always inspect food on collection. An unexpired date does not guarantee the food is safe.</div>
+ {% if d.status=='available' %}<form method="post" action="{{ url_for('ngo.claim', donation_id=d.id) }}" data-confirm="Claim this donation?">{{ m.csrf() }}<button class="btn btn-success" type="submit"><i class="bi bi-bag-check"></i> Claim donation</button></form>{% endif %}
+</div></div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "dash.html" %}{% block title %}Profile{% endblock %}
+{% block main %}<h1 class="h3 mb-3">Restaurant profile</h1><div class="card" style="max-width:640px"><div class="card-body">
+<form method="post">{{ m.csrf() }}
+ {{ m.field('name','Restaurant name',value=p.name) }}{{ m.field('phone','Phone','tel',p.phone) }}{{ m.field('address','Address',value=p.address) }}{{ m.field('city','City',value=p.city) }}
+ <p class="text-muted small">Login email: {{ current_user.email }}</p>
+ <button class="btn btn-success" type="submit">Save profile</button></form></div></div>{% endblock %}

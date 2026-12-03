@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Smart Food Waste Management{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head><body class="d-flex flex-column min-vh-100">
+{% import "_macros.html" as m %}
+{% set ep = request.endpoint %}
+<a class="visually-hidden-focusable" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation"><div class="container-fluid container-xl">
+  <a class="navbar-brand fw-bold text-success d-flex align-items-center" href="{{ url_for('main.index') }}"><span class="brand-icon"><i class="bi bi-recycle"></i></span> Smart Food Waste</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nav">
+    <ul class="navbar-nav me-auto ms-lg-3">
+      <li class="nav-item"><a class="nav-link {{ 'active' if ep=='main.index' }}" href="{{ url_for('main.index') }}">Home</a></li>
+      <li class="nav-item"><a class="nav-link {{ 'active' if ep=='main.how_it_works' }}" href="{{ url_for('main.how_it_works') }}">How it works</a></li>
+      <li class="nav-item"><a class="nav-link {{ 'active' if ep=='main.food_safety' }}" href="{{ url_for('main.food_safety') }}">Food safety</a></li>
+      <li class="nav-item"><a class="nav-link {{ 'active' if ep=='main.about' }}" href="{{ url_for('main.about') }}">About</a></li>
+      <li class="nav-item"><a class="nav-link {{ 'active' if ep=='main.faq' }}" href="{{ url_for('main.faq') }}">FAQ</a></li>
+      <li class="nav-item"><a class="nav-link {{ 'active' if ep=='main.contact' }}" href="{{ url_for('main.contact') }}">Contact</a></li>
+    </ul>
+    <div class="d-flex gap-2 align-items-center">
+    {% if current_user.is_authenticated %}
+      <span class="text-muted small d-none d-xl-inline"><i class="bi bi-person-circle"></i> {{ current_user.name }}</span>
+      <a class="btn btn-outline-success btn-sm" href="{{ url_for(current_user.role ~ '.dashboard') }}">Dashboard</a>
+      <form method="post" action="{{ url_for('auth.logout') }}">{{ m.csrf() }}<button class="btn btn-success btn-sm">Logout</button></form>
+    {% else %}
+      <a class="btn btn-outline-success btn-sm" href="{{ url_for('auth.login') }}">Login</a>
+      <a class="btn btn-success btn-sm" href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+    </div>
+  </div></div></nav>
+<div class="toast-container position-fixed top-0 end-0 p-3" style="z-index:1100;margin-top:56px">
+{% with msgs = get_flashed_messages(with_categories=true) %}{% for cat, msg in msgs %}
+  <div class="toast text-bg-{{ cat }}" role="alert"><div class="d-flex"><div class="toast-body">{{ msg }}</div><button class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div></div>
+{% endfor %}{% endwith %}</div>
+<div id="main" class="flex-grow-1">{% block content %}{% endblock %}</div>
+<footer class="site-footer mt-5 pt-5 pb-3"><div class="container-xl"><div class="row g-4">
+  <div class="col-lg-5"><div class="fw-bold text-success fs-5 mb-2"><i class="bi bi-recycle"></i> Smart Food Waste</div>
+    <p class="text-muted small">Connecting restaurants with NGOs so surplus food reaches people instead of the bin.</p></div>
+  <div class="col-6 col-lg-3"><div class="fw-semibold mb-2">Platform</div><ul class="list-unstyled small">
+    <li><a href="{{ url_for('main.how_it_works') }}">How it works</a></li><li><a href="{{ url_for('main.food_safety') }}">Food safety</a></li><li><a href="{{ url_for('main.faq') }}">FAQ</a></li></ul></div>
+  <div class="col-6 col-lg-4"><div class="fw-semibold mb-2">Company</div><ul class="list-unstyled small">
+    <li><a href="{{ url_for('main.about') }}">About</a></li><li><a href="{{ url_for('main.contact') }}">Contact</a></li><li><a href="{{ url_for('main.privacy') }}">Privacy</a></li></ul></div>
+</div><hr><p class="text-center text-muted small mb-0">© Smart Food Waste Management System</p></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

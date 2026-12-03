@@ -1,0 +1,16 @@
+{% import "_macros.html" as m %}
+<form method="post">{{ m.csrf() }}
+ <div class="row"><div class="col-md-8">{{ m.field('food_name','Food name',value=v.get('food_name')) }}</div>
+ <div class="col-md-4"><label class="form-label" for="category">Category <span class="text-danger">*</span></label>
+  <select class="form-select mb-3" id="category" name="category" required>{% for c in categories %}<option {{ 'selected' if v.get('category')==c }}>{{ c }}</option>{% endfor %}</select></div></div>
+ <div class="mb-3"><label class="form-label" for="description">Description</label><textarea class="form-control" id="description" name="description" rows="2" maxlength="500">{{ v.get('description') or '' }}</textarea></div>
+ <div class="row"><div class="col-md-4">{{ m.field('servings','Servings','number',v.get('servings'),attrs='min="1" max="10000"') }}</div>
+ <div class="col-md-4">{{ m.field('prepared_at','Prepared at','datetime-local',v.get('prepared_at'),False) }}</div>
+ <div class="col-md-4">{{ m.field('expires_at','Use-by date/time','datetime-local',v.get('expires_at'),attrs='data-future') }}</div></div>
+ {{ m.field('pickup_location','Pickup location (shown only to the claiming NGO)',value=v.get('pickup_location')) }}
+ <div class="row"><div class="col-md-6">{{ m.field('pickup_from','Pickup window starts','datetime-local',v.get('pickup_from')) }}</div>
+ <div class="col-md-6">{{ m.field('pickup_until','Pickup window ends','datetime-local',v.get('pickup_until'),attrs='data-future') }}</div></div>
+ <div class="mb-3"><label class="form-label" for="handling_info">Food handling info (storage, allergens, reheating) <span class="text-danger">*</span></label><textarea class="form-control" id="handling_info" name="handling_info" rows="2" maxlength="500" required>{{ v.get('handling_info') or '' }}</textarea></div>
+ <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="confirm_safe" name="confirm_safe" required {{ 'checked' if v.get('confirm_safe') }}><label class="form-check-label" for="confirm_safe">I confirm this food was prepared hygienically and stored safely. I understand an unexpired date alone does not guarantee safety.</label></div>
+ <button class="btn btn-success" type="submit">{{ submit_label }}</button> <a class="btn btn-outline-secondary" href="{{ url_for('restaurant.my_donations') }}">Cancel</a>
+</form>

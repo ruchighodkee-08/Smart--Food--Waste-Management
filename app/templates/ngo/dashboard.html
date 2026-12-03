@@ -1,0 +1,18 @@
+{% extends "dash.html" %}{% block title %}NGO dashboard{% endblock %}
+{% block main %}
+<div class="welcome d-md-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Welcome, {{ current_user.name }}</h1><p class="text-muted mb-2 mb-md-0">Servings collected so far:</p><div class="rescued">{{ meals }}</div></div>
+<a class="btn btn-success btn-lg" href="{{ url_for('ngo.available_food') }}"><i class="bi bi-basket"></i> Browse food</a></div>
+<div class="row g-3 mb-4">
+ {{ m.stat('Available food', stats.available, 'basket') }}{{ m.stat('My claims', stats.claimed, 'bag-check', 'primary') }}
+ {{ m.stat('Pending collections', stats.pending, 'hourglass-split', 'warning') }}{{ m.stat('Completed', stats.completed, 'check2-circle', 'info') }}
+</div>
+<form method="get" action="{{ url_for('ngo.available_food') }}" class="card card-body mb-4"><div class="row g-2">
+ <div class="col-md-6"><input class="form-control" name="q" placeholder="Search available food…" aria-label="Search food"></div>
+ <div class="col-md-4"><select class="form-select" name="category" aria-label="Category"><option value="">All categories</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select></div>
+ <div class="col-md-2"><button class="btn btn-success w-100">Search</button></div></div></form>
+<h2 class="h5 mb-3">Expiring soon</h2><div class="row g-3 mb-4">{% for d in soon %}{{ m.donation_card(d, url_for('ngo.donation_details', donation_id=d.id)) }}{% else %}<div class="col-12"><div class="card">{{ m.empty('No food available right now.') }}</div></div>{% endfor %}</div>
+<div class="card"><div class="card-header bg-white fw-semibold">Recent activity</div>
+{% if recent %}<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Food</th><th>Restaurant</th><th>Servings</th><th>Status</th><th>Claimed at</th></tr></thead><tbody>
+{% for r in recent %}<tr><td>{{ r.food_name }}</td><td>{{ r.rname }}</td><td>{{ r.servings }}</td><td>{{ m.badge(r.claim_status) }}</td><td>{{ r.claimed_at }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ m.empty('You have not claimed any food yet.') }}{% endif %}</div>
+{% endblock %}

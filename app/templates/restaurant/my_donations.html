@@ -1,0 +1,11 @@
+{% extends "dash.html" %}{% block title %}My donations{% endblock %}
+{% block main %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"><h1 class="h3 mb-0">My donations</h1>
+<form method="get" class="d-flex gap-2"><select name="status" class="form-select form-select-sm" aria-label="Filter by status"><option value="">All statuses</option>{% for s in statuses %}<option value="{{ s }}" {{ 'selected' if s==status }}>{{ s|capitalize }}</option>{% endfor %}</select><button class="btn btn-sm btn-outline-success">Filter</button></form></div>
+<div class="card">{% if rows %}<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Food</th><th>Category</th><th>Servings</th><th>Use by</th><th>Status</th><th>Claimed by</th><th></th></tr></thead><tbody>
+{% for d in rows %}<tr><td>{{ d.food_name }}</td><td>{{ d.category }}</td><td>{{ d.servings }}</td><td>{{ d.expires_at|dt }}</td><td>{{ m.badge(d.status) }}</td>
+<td>{% if d.ngo_name %}{{ d.ngo_name }}<br><small class="text-muted">{{ d.ngo_phone }}</small>{% else %}—{% endif %}</td>
+<td class="text-end text-nowrap">{% if d.status=='available' %}<a class="btn btn-sm btn-outline-success" href="{{ url_for('restaurant.edit_donation', donation_id=d.id) }}">Edit</a>
+<form class="d-inline" method="post" action="{{ url_for('restaurant.cancel', donation_id=d.id) }}" data-confirm="Cancel this donation?">{{ m.csrf() }}<button class="btn btn-sm btn-outline-danger" type="submit">Cancel</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}{{ m.empty('No donations found.') }}{% endif %}</div>
+{% endblock %}

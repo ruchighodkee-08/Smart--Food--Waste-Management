@@ -1,0 +1,7 @@
+{% extends "dash.html" %}{% block title %}Profile{% endblock %}
+{% block main %}<h1 class="h3 mb-3">NGO profile</h1><div class="card" style="max-width:640px"><div class="card-body">
+<form method="post">{{ m.csrf() }}
+ {{ m.field('name','NGO name',value=p.name) }}{{ m.field('phone','Phone','tel',p.phone) }}{{ m.field('address','Address',value=p.address) }}{{ m.field('city','City',value=p.city) }}
+ {{ m.field('registration_no','Registration no.',value=p.registration_no,required=False) }}
+ <p class="text-muted small">Login email: {{ current_user.email }}</p>
+ <button class="btn btn-success" type="submit">Save profile</button></form></div></div>{% endblock %}

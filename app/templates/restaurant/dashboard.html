@@ -1,0 +1,13 @@
+{% extends "dash.html" %}{% block title %}Restaurant dashboard{% endblock %}
+{% block main %}
+<div class="welcome d-md-flex justify-content-between align-items-center mb-4"><div><h1 class="h3 mb-1">Welcome, {{ current_user.name }}</h1><p class="text-muted mb-2 mb-md-0">Servings rescued through collected donations:</p><div class="rescued">{{ rescued }}</div></div>
+<a class="btn btn-success btn-lg" href="{{ url_for('restaurant.add_donation') }}"><i class="bi bi-plus-lg"></i> Add donation</a></div>
+<div class="row g-3 mb-4">
+ {{ m.stat('Total', counts.total, 'collection') }}{{ m.stat('Available', counts.available, 'basket') }}{{ m.stat('Claimed', counts.claimed, 'bag-check', 'primary') }}
+ {{ m.stat('Collected', counts.collected, 'check2-circle', 'info') }}{{ m.stat('Expired', counts.expired, 'hourglass-bottom', 'secondary') }}
+</div>
+<div class="card"><div class="card-header bg-white fw-semibold">Recent donation activity</div>
+{% if recent %}<div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Food</th><th>Servings</th><th>Use by</th><th>Status</th><th>Updated</th></tr></thead><tbody>
+{% for d in recent %}<tr><td>{{ d.food_name }}</td><td>{{ d.servings }}</td><td>{{ d.expires_at|dt }}</td><td>{{ m.badge(d.status) }}</td><td>{{ d.updated_at }}</td></tr>{% endfor %}</tbody></table></div>
+{% else %}{{ m.empty('No donations yet. Add your first surplus food listing.') }}{% endif %}</div>
+{% endblock %}

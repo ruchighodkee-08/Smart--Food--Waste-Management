@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero"><div class="container-xl py-5"><div class="row align-items-center g-5 py-lg-4">
+  <div class="col-lg-7">
+    <span class="hero-badge mb-3"><i class="bi bi-heart-fill text-success"></i> Fighting food waste, one pickup at a time</span>
+    <h1 class="display-4 fw-bolder mt-3">Surplus food should feed people, <span class="text-success">not landfills.</span></h1>
+    <p class="lead text-muted my-4" style="max-width:560px">Restaurants list surplus food in minutes. NGOs claim it and collect it before it expires. Simple, fast and accountable.</p>
+    <a class="btn btn-success btn-lg me-2" href="{{ url_for('auth.register') }}"><i class="bi bi-rocket-takeoff"></i> Get started</a>
+    <a class="btn btn-outline-success btn-lg bg-white" href="{{ url_for('main.how_it_works') }}">How it works</a>
+  </div>
+  <div class="col-lg-5"><div class="flow-card">
+    <div class="small text-muted fw-semibold text-uppercase mb-3">How a donation moves</div>
+    <div class="flow-step"><div class="flow-ico"><i class="bi bi-shop"></i></div><div class="flex-grow-1"><div class="fw-semibold">Restaurant lists food</div><div class="small text-muted">Servings, use-by, pickup window</div></div>{{ m.badge('available') }}</div>
+    <div class="flow-step"><div class="flow-ico"><i class="bi bi-people"></i></div><div class="flex-grow-1"><div class="fw-semibold">NGO claims it</div><div class="small text-muted">One NGO per donation</div></div>{{ m.badge('claimed') }}</div>
+    <div class="flow-step"><div class="flow-ico"><i class="bi bi-check2-circle"></i></div><div class="flex-grow-1"><div class="fw-semibold">Food collected</div><div class="small text-muted">Collection is recorded</div></div>{{ m.badge('collected') }}</div>
+  </div></div>
+</div></div></section>
+
+<div class="container-xl mt-n4 py-4"><div class="row g-3 stat-strip">
+  {{ m.stat('Donations listed', stats.donations, 'basket') }}{{ m.stat('Servings claimed', stats.servings, 'people', 'primary') }}
+  {{ m.stat('Restaurants', stats.restaurants, 'shop', 'warning') }}{{ m.stat('NGOs', stats.ngos, 'heart', 'danger') }}
+</div></div>
+
+<section class="section"><div class="container-xl">
+  <div class="text-center mb-5"><h2 class="section-title">Built for safe, fast redistribution</h2><p class="text-muted">Everything needed to move surplus food responsibly.</p></div>
+  <div class="row g-4">
+  {% for ic, t, d in [
+   ('lightning-charge','Instant listings','Add surplus food with quantity, use-by time and pickup window in under a minute.'),
+   ('shield-check','One claim per donation','Claims are atomic, so two NGOs can never claim the same food.'),
+   ('hourglass-split','Expiry protection','Expired food is removed from the feed automatically and can never be claimed.'),
+   ('geo-alt','Private pickup details','Exact address and phone are shared only with the NGO that claims the donation.'),
+   ('clipboard2-check','Collection tracking','Every pickup is confirmed and stored in a searchable history.'),
+   ('egg-fried','Food-safety checks','Donors confirm safe handling and add storage and allergen notes.')] %}
+  <div class="col-md-6 col-lg-4"><div class="card h-100"><div class="card-body p-4"><div class="feature-ico"><i class="bi bi-{{ ic }}"></i></div><h5>{{ t }}</h5><p class="text-muted mb-0">{{ d }}</p></div></div></div>
+  {% endfor %}</div>
+</div></section>
+
+<section class="section pt-0"><div class="container-xl"><div class="row g-4">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body p-4"><h3 class="h4"><i class="bi bi-shop text-success"></i> For restaurants</h3>
+    <ul class="check-list my-3"><li><i class="bi bi-check-circle-fill"></i> List surplus food quickly</li><li><i class="bi bi-check-circle-fill"></i> Edit or cancel while still available</li><li><i class="bi bi-check-circle-fill"></i> See which NGO claimed your food</li><li><i class="bi bi-check-circle-fill"></i> Track how many servings you rescued</li></ul>
+    <a class="btn btn-success" href="{{ url_for('auth.register') }}">Register as restaurant</a></div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body p-4"><h3 class="h4"><i class="bi bi-people text-success"></i> For NGOs</h3>
+    <ul class="check-list my-3"><li><i class="bi bi-check-circle-fill"></i> Search and filter by category and expiry</li><li><i class="bi bi-check-circle-fill"></i> Claim with one click</li><li><i class="bi bi-check-circle-fill"></i> Get pickup address after claiming</li><li><i class="bi bi-check-circle-fill"></i> Keep a complete collection history</li></ul>
+    <a class="btn btn-success" href="{{ url_for('auth.register') }}">Register as NGO</a></div></div></div>
+</div></div></section>
+
+<section class="section pt-0"><div class="container-xl">
+  <div class="d-flex justify-content-between align-items-end mb-3"><h2 class="section-title mb-0">Latest available food</h2><a href="{{ url_for('auth.login') }}" class="small fw-semibold">Login to claim &rarr;</a></div>
+  <div class="row g-3">{% for d in latest %}{{ m.donation_card(d, url_for('auth.login'), 'Login to claim') }}
+  {% else %}<div class="col-12"><div class="card">{{ m.empty('No donations available right now. Check back soon.') }}</div></div>{% endfor %}</div>
+</div></section>
+
+<div class="container-xl"><div class="cta-band d-md-flex justify-content-between align-items-center text-center text-md-start">
+  <div><h3 class="mb-1">Ready to reduce food waste?</h3><p class="mb-0 opacity-75">Join as a restaurant or NGO. It takes two minutes.</p></div>
+  <a class="btn btn-light btn-lg mt-3 mt-md-0 text-success" href="{{ url_for('auth.register') }}">Create free account</a>
+</div></div>
+{% endblock %}
